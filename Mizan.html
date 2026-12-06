@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mizan – Capacité d’emprunt au Maroc</title>
+<style>
+:root{--bg:#F3F5F8;--card:#fff;--ink:#0F1B2D;--mut:#5B6678;--line:#E2E7EE;--navy:#0B2545;--side:#0B2545;--ok:#1E8E5A;--okbg:#E6F4EC;--warn:#B96B00;--warnbg:#FFF1DB;--bad:#C93C3C;--badbg:#FBE7E7;--sh:0 1px 3px rgba(11,37,69,.08);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1424;--card:#111E33;--ink:#E8EEF7;--mut:#9AA8BD;--line:#223250;--navy:#2F5FA8;--side:#0D1A2E;--ok:#4CC38A;--okbg:#10301F;--warn:#F0A63A;--warnbg:#3A2A0C;--bad:#F07474;--badbg:#3A1717;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1424;--card:#111E33;--ink:#E8EEF7;--mut:#9AA8BD;--line:#223250;--navy:#2F5FA8;--side:#0D1A2E;--ok:#4CC38A;--okbg:#10301F;--warn:#F0A63A;--warnbg:#3A2A0C;--bad:#F07474;--badbg:#3A1717;color-scheme:dark}
+html:root:root{--bg:#121315;--card:#1B1C1F;--ink:#ECE9E2;--mut:#9B9A95;--line:#2C2D31;--navy:#C9A55C;--side:#0D0E10;--ok:#5FB88A;--okbg:#14271D;--warn:#E0A84A;--warnbg:#2E2411;--bad:#E07A7A;--badbg:#2F1717;color-scheme:dark}
+html .card{background:linear-gradient(180deg,#1F2024,#18191C);border-color:#2C2D31;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 6px 18px rgba(0,0,0,.35)}
+html .btn{color:#15120A;background:linear-gradient(180deg,#D8B76F,#BF9A4E)}html .btn.sec{background:transparent;color:var(--ink);border:1px solid #3A3B40}html .btn.del{background:var(--bad);color:#1A0A0A}
+html input,html select{background:#121315;color:var(--ink);border-color:#34353A}html nav button.on{color:var(--navy)}html .brand{color:#D8B76F}html h1{font-weight:650}html .kpi b{color:var(--ink)}html .kpi.ok b{color:var(--ok)}html .kpi.bad b{color:var(--bad)}html .kpi.warn b{color:var(--warn)}
+html:root:root{--bg:#0C0C0E;--card:#1C1C1E;--line:rgba(255,255,255,.08);--mut:#8E8E93;--ink:#F5F5F7;--ok:#32D74B;--okbg:rgba(50,215,75,.14);--warn:#FF9F0A;--warnbg:rgba(255,159,10,.14);--bad:#FF453A;--badbg:rgba(255,69,58,.14)}
+html,html body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:-.01em;background:radial-gradient(120% 55% at 50% -10%,#1B1C22 0,#0C0C0E 62%) fixed,#0C0C0E}
+html h1{font-size:2rem;font-weight:700;letter-spacing:-.03em;margin:.2rem 0 .3rem}html h2{font-weight:650}
+html .card{background:#1C1C1E;border:0;border-radius:22px;box-shadow:none;padding:18px}html .kpi b{font-size:1.4rem;font-weight:700;letter-spacing:-.02em}
+html .btn{border-radius:14px;min-height:50px;transition:transform .15s ease,opacity .15s}html .btn:active{transform:scale(.97);opacity:.85}html .btn.sm{min-height:40px;border-radius:12px}
+html input,html select{background:#2C2C2E;border:0;border-radius:12px;min-height:48px}html input.bad{box-shadow:0 0 0 1.5px var(--bad)}
+html nav{background:rgba(28,28,30,.72);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border-top:.5px solid rgba(255,255,255,.12)}html nav button{border-radius:12px;transition:color .2s}html nav button.on{font-weight:600}
+html .al{border-radius:16px}html .chip{padding:4px 12px}html .gauge{height:14px}html .item{border-color:rgba(255,255,255,.07)}
+html .ov{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}html .ov>div{background:#2C2C2E;border-radius:26px 26px 0 0}
+.mbr{font-size:.85rem;font-weight:700;color:#D8B76F;letter-spacing:.04em}.cp{text-align:center;color:var(--mut);font-size:.75rem;padding:22px 0 6px}
+@media (prefers-reduced-motion:no-preference){.pg{animation:pgin .38s cubic-bezier(.2,.8,.2,1)}.ov>div{animation:sheet .32s cubic-bezier(.2,.8,.2,1)}@keyframes pgin{from{opacity:0;transform:translateY(10px)}}@keyframes sheet{from{transform:translateY(40px);opacity:0}}}
+@media (min-width:900px){.mbr{display:none}html nav{background:rgba(18,18,20,.8);border:0;border-right:.5px solid rgba(255,255,255,.08)}html nav button.on{background:rgba(201,165,92,.16);color:#E3C78A}html .ov>div{border-radius:26px}}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+h1{font-size:1.45rem;margin:.2rem 0 .3rem;letter-spacing:-.01em}h2{font-size:1.05rem;margin:0 0 .6rem}h3{font-size:.95rem;margin:0}
+p{margin:.3rem 0}.mut{color:var(--mut);font-size:.9rem}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}.g1{display:grid;gap:14px}
+.kpi{padding:14px}.kpi span{display:block;color:var(--mut);font-size:.8rem}.kpi b{display:block;font-size:1.2rem;margin-top:2px;overflow-wrap:anywhere}
+.kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}.kpi.bad b{color:var(--bad)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+nav button{flex:1;min-width:0;background:none;border:0;color:var(--mut);font:inherit;font-size:.68rem;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border-radius:8px}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--navy);font-weight:600}nav .lg{display:none}
+.brand{display:none}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:600;min-height:46px;cursor:pointer}
+.btn.sec{background:transparent;color:var(--navy);border:1px solid var(--line)}.btn.del{background:var(--bad)}
+.btn.sm{min-height:38px;padding:7px 12px;font-size:.88rem}
+:root[data-theme="dark"] .btn.sec,:root:not([data-theme="light"]) .btn.sec{color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6FA3FF;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.f{display:block;margin-bottom:12px}.f>span{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+input,select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:var(--card);color:var(--ink)}
+input.bad{border-color:var(--bad)}.err{display:block;color:var(--bad);font-size:.8rem;min-height:0}
+.two{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
+.chip.ok,.al.ok{background:var(--okbg);color:var(--ok)}.chip.warn,.al.warn{background:var(--warnbg);color:var(--warn)}.chip.bad,.al.bad{background:var(--badbg);color:var(--bad)}
+.al{border-radius:10px;padding:12px 14px;margin:8px 0}.al b{display:block;margin-bottom:2px}.al span{color:var(--ink);font-size:.92rem}
+.dn{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.dn svg{width:150px;height:150px;flex:none;margin:0 auto}.ct{font-size:9px;font-weight:700;fill:var(--ink)}
+.lg{list-style:none;margin:0;padding:0;flex:1;min-width:200px;font-size:.88rem}.lg li{display:flex;align-items:center;gap:8px;padding:3px 0}.lg i{width:10px;height:10px;border-radius:3px;flex:none}.lg b{margin-left:auto;font-weight:600;white-space:nowrap}
+.gauge{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--ok) 0 30%,var(--warn) 30% 40%,var(--bad) 40% 100%);position:relative;margin:14px 0 6px;opacity:.85}
+.gauge i{position:absolute;top:-5px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.gl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mut)}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item div{flex:1;min-width:0}.item small{display:block;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:18px 8px}
+.scn{border-left:4px solid var(--ok)}.scn.e{border-color:var(--navy)}.scn.h{border-color:var(--warn)}
+.ov{position:fixed;inset:0;background:rgba(5,12,25,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+.ov[hidden]{display:none}.ov>div{background:var(--card);width:100%;max-width:460px;border-radius:16px 16px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
+.note{font-size:.8rem;color:var(--mut);border-top:1px solid var(--line);margin-top:18px;padding-top:10px}
+@media (min-width:620px){.grid.k3{grid-template-columns:repeat(3,1fr)}.ov{align-items:center}.ov>div{border-radius:16px}}
+@media (min-width:900px){body{padding:0 0 0 240px}nav{top:0;bottom:auto;width:240px;right:auto;flex-direction:column;background:var(--side);border:0;padding:20px 12px;gap:4px}
+nav button{flex:none;flex-direction:row;font-size:.95rem;padding:12px 14px;gap:12px;color:#B9C6DB;justify-content:flex-start}nav button.on{background:rgba(255,255,255,.12);color:#fff}
+nav .sh{display:none}nav .lg{display:inline}.brand{display:block;color:#fff;font-weight:700;font-size:1.15rem;padding:6px 14px 18px}.brand small{display:block;font-weight:400;font-size:.75rem;color:#9FB2CF}
+.grid{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.two.w{grid-template-columns:1fr 1fr 1fr}main{padding:28px}}
+@media (prefers-reduced-motion:no-preference){.fill{transition:left .3s}}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Navigation principale"></nav>
+<main id="app"></main>
+<div id="modal" class="ov" hidden></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Math.round(n||0))+' DH';
+const pc=n=>(Math.round(n*10)/10).toString().replace('.',',')+' %';
+const CATS=['Loyer','Électricité et eau','Téléphone et Internet','Transport','Alimentation','Assurance','Crédit immobilier','Crédit à la consommation','Engagements familiaux','Autres dépenses'];
+const CRED=['Crédit immobilier','Crédit à la consommation'];
+const COL=['#C9A55C','#6F8FB8','#5FB88A','#D98E5A','#C86B6B','#9A82C4','#4FB0A6','#8A8F98','#E0C98A','#B5667F'];
+const PAGES=[['dashboard','Tableau de bord','Accueil','M3 13h8V3H3zM13 21h8v-6h-8zM13 11h8V3h-8zM3 21h8v-6H3z'],['simulation','Simulation de crédit','Simulation','M6 2h12a1 1 0 011 1v18a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1zM8 6h8M8 11h2M14 11h2M8 15h2M14 15h2'],['capacite','Capacité d’emprunt','Capacité','M3 17l6-6 4 4 8-8M15 7h6v6'],['solvabilite','Analyse de solvabilité','Solvabilité','M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4'],['charges','Charges fixes','Charges','M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'],['conseiller','Conseiller financier','Conseils','M21 12a8 8 0 01-11.5 7.2L4 20l1-4.5A8 8 0 1121 12z']];
+const SAMPLE=()=>({salary:12000,other:1500,ch:[['Loyer','Loyer',3500],['Électricité et eau','Eau et électricité',450],['Téléphone et Internet','Forfait mobile et fibre',300],['Transport','Carburant et transports',800],['Alimentation','Courses',2200],['Assurance','Assurance santé',350],['Crédit à la consommation','Crédit auto',1200],['Engagements familiaux','Soutien familial',500]].map((a,i)=>({id:i+1,cat:a[0],label:a[1],amt:a[2]})),sim:{type:'conso',amt:50000,n:60,r:6.5,fee:500},cap:{n:180,r:5}});
+const EMPTY=()=>({salary:0,other:0,ch:[],sim:{type:'conso',amt:50000,n:60,r:6.5,fee:0},cap:{n:180,r:5}});
+let S;try{S=JSON.parse(localStorage.getItem('capcredit-v2'))}catch(e){}
+if(!S||!S.ch)S=EMPTY();
+const save=()=>{try{localStorage.setItem('capcredit-v2',JSON.stringify(S))}catch(e){}};
+/* ---- calculs ---- */
+const pmt=(P,a,n)=>{if(!(n>0)||!(P>0))return 0;const r=a/1200;return r===0?P/n:P*r/(1-Math.pow(1+r,-n))};
+const loan=(m,a,n)=>{const r=a/1200;return r===0?m*n:m*(1-Math.pow(1+r,-n))/r};
+function calc(){const rev=(S.salary||0)+(S.other||0);const cred=S.ch.filter(c=>CRED.includes(c.cat)).reduce((s,c)=>s+c.amt,0);const fix=S.ch.filter(c=>!CRED.includes(c.cat)).reduce((s,c)=>s+c.amt,0);return{rev,cred,fix,reste:rev-cred-fix,dti:rev>0?cred/rev*100:null,fr:rev>0?fix/rev*100:null,empty:rev<=0&&!S.ch.length}}
+const SC=[['Prudent',.30,.5,''],['Équilibré',.35,.7,'e'],['Élevé',.40,.9,'h']];
+function scen(c,n,r){return SC.map(s=>{const m=c.rev>0?Math.max(0,Math.min(c.rev*s[1]-c.cred,c.reste*s[2])):0;const am=loan(m,r,n);return{k:s[0],cl:s[3],cap:s[1],m,am,dti:c.rev>0?(c.cred+m)/c.rev*100:0,reste:c.reste-m}})}
+function ind(c){const L=(v,g,w)=>v<=g?'ok':v<=w?'warn':'bad';const rr=c.reste/c.rev*100,tot=c.cred+c.fix,pc2=tot>0?c.cred/tot*100:0,m=c.reste-.1*c.rev;
+return[
+{t:'Taux d’endettement',v:pc(c.dti),l:L(c.dti,30,40),w:c.dti<=30?'Vos crédits restent sous le seuil prudent de 30 % de vos revenus.':c.dti<=40?'Vos crédits pèsent entre 30 % et 40 % de vos revenus : la marge pour un nouveau crédit est réduite.':'Vos crédits dépassent 40 % de vos revenus, niveau généralement jugé élevé.'},
+{t:'Reste à vivre',v:fmt(c.reste)+' ('+pc(rr)+')',l:c.reste<0?'bad':rr>=30?'ok':rr>=15?'warn':'bad',w:c.reste<0?'Vos dépenses dépassent vos revenus : le budget est déficitaire.':rr>=30?'Il vous reste plus de 30 % de vos revenus après toutes les dépenses.':rr>=15?'Il vous reste entre 15 % et 30 % de vos revenus : le budget est tendu en cas d’imprévu.':'Il vous reste moins de 15 % de vos revenus : très peu de marge.'},
+{t:'Poids des charges fixes',v:pc(c.fr),l:L(c.fr,50,65),w:c.fr<=50?'Vos charges hors crédits restent maîtrisées (50 % des revenus ou moins).':c.fr<=65?'Vos charges hors crédits représentent plus de la moitié de vos revenus.':'Vos charges hors crédits dépassent 65 % de vos revenus.'},
+{t:'Part des crédits dans vos dépenses',v:pc(pc2),l:L(pc2,25,40),w:pc2<=25?'Les crédits représentent une faible part de vos dépenses mensuelles.':pc2<=40?'Les crédits pèsent sensiblement dans vos dépenses mensuelles.':'Les crédits représentent plus de 40 % de vos dépenses : peu de flexibilité.'},
+{t:'Marge financière disponible',v:fmt(m),l:m>=0?'ok':c.reste>=0?'warn':'bad',w:m>=0?'Après une épargne de précaution de 10 % de vos revenus, il vous reste une marge positive.':c.reste>=0?'Votre reste à vivre ne couvre pas une épargne de précaution de 10 % de vos revenus.':'Aucune marge : le budget est déficitaire.'}]}
+function diag(){const c=calc();if(c.rev<=0)return{k:'fragile',t:'Situation financière fragile',why:['Aucun revenu positif n’est renseigné : l’analyse ne peut pas être fiable.'],I:[]};const I=ind(c);const b=I.filter(i=>i.l==='bad').length,w=I.filter(i=>i.l==='warn').length;
+const k=(b>=2||c.reste<0||c.dti>40)?'fragile':(b+w>0?'surveiller':'confortable');
+return{k,t:{fragile:'Situation financière fragile',surveiller:'Situation financière à surveiller',confortable:'Situation financière confortable'}[k],why:k==='confortable'?I.slice(0,3).map(i=>i.w):I.filter(i=>i.l!=='ok').map(i=>i.w),I,c}}
+const LV={fragile:'bad',surveiller:'warn',confortable:'ok'};
+/* ---- composants ---- */
+function donut(items,ct){const t=items.reduce((s,i)=>s+Math.max(0,i.v),0);if(t<=0)return'<p class="empty">Aucune donnée à afficher pour le moment.</p>';const C=2*Math.PI*40;let o=0;const it=items.filter(i=>i.v>0);
+return`<div class="dn"><svg viewBox="0 0 120 120" role="img" aria-label="Graphique en anneau">${it.map(i=>{const l=i.v/t*C,s=`<circle r="40" cx="60" cy="60" fill="none" stroke="${i.c}" stroke-width="18" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-o}" transform="rotate(-90 60 60)"/>`;o+=l;return s}).join('')}<text x="60" y="63" text-anchor="middle" class="ct">${esc(ct||'')}</text></svg><ul class="lg">${it.map(i=>`<li><i style="background:${i.c}"></i>${esc(i.l)}<b>${fmt(i.v)} · ${Math.round(i.v/t*100)} %</b></li>`).join('')}</ul></div>`}
+const field=(id,l,v,x='')=>`<label class="f"><span>${l}</span><input id="${id}" type="number" inputmode="decimal" step="any" value="${v}" ${x}><small class="err" id="e_${id}"></small></label>`;
+const kpi=(l,v,c='')=>`<div class="card kpi ${c}"><span>${l}</span><b>${v}</b></div>`;
+const num=id=>{const v=$('#'+id).value.replace(',','.').trim();return v===''?NaN:Number(v)};
+function chk(id,v,min,max,msg){const e=$('#e_'+id),i=$('#'+id);const bad=!isFinite(v)||v<min||v>max;e.textContent=bad?msg:'';i.classList.toggle('bad',bad);return!bad}
+const disc='<p class="note">Résultats indicatifs et pédagogiques. Cette plateforme n’est pas une banque, n’accorde aucun crédit et ne constitue ni une offre bancaire, ni un score de crédit officiel, ni une prévision de décision d’une banque.</p>';
+const empty='<div class="card empty"><p>Vous n’avez pas encore renseigné vos données.</p><div class="row" style="justify-content:center"><button class="btn" onclick="loadSample()">Charger un exemple</button><button class="btn sec" onclick="go(\'charges\')">Saisir mes charges</button></div></div>';
+function openModal(h){const m=$('#modal');m.innerHTML='<div role="dialog" aria-modal="true">'+h+'</div>';m.hidden=false}
+function closeModal(){$('#modal').hidden=true}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function loadSample(){S=SAMPLE();save();render()}
+function resetAll(){openModal('<h2>Effacer toutes les données ?</h2><p class="mut">Vos revenus, charges et paramètres seront supprimés de cet appareil.</p><div class="row"><button class="btn del" onclick="S=EMPTY();save();closeModal();render()">Oui, effacer</button><button class="btn sec" onclick="closeModal()">Annuler</button></div>')}
+/* ---- pages ---- */
+const P={};const A={};
+const dashBody=()=>{const c=calc();if(c.empty)return empty+disc;const sc=scen(c,S.cap.n,S.cap.r)[1],d=diag(),ok=c.dti===null?'':c.dti<=30?'ok':c.dti<=40?'warn':'bad';
+const rv=[{l:'Mensualités de crédit',v:c.cred,c:COL[4]},{l:'Charges fixes hors crédits',v:c.fix,c:COL[1]},{l:'Reste à vivre',v:Math.max(0,c.reste),c:COL[2]}];
+const cat=CATS.map((k,i)=>({l:k,v:S.ch.filter(x=>x.cat===k).reduce((s,x)=>s+x.amt,0),c:COL[i]}));
+return`
+<div class="grid">${kpi('Revenu mensuel net',fmt(c.rev))}${kpi('Mensualités de crédit',fmt(c.cred))}${kpi('Charges fixes (hors crédits)',fmt(c.fix))}${kpi('Reste à vivre estimé',fmt(c.reste),c.reste<0?'bad':'ok')}${kpi('Taux d’endettement',c.dti===null?'—':pc(c.dti),ok)}${kpi('Capacité d’emprunt (équilibré)',fmt(sc.am))}</div>
+<div class="card"><h2>Niveau d’endettement</h2>${c.dti===null?'<p class="mut">Renseignez un revenu pour calculer votre taux d’endettement.</p>':`<div class="gauge"><i class="fill" style="left:${Math.min(c.dti,60)/60*100}%"></i></div><div class="gl"><span>0 %</span><span>Seuil prudent 30 %</span><span>Seuil critique 40 %</span></div>`}</div>
+<div class="card"><h2>Synthèse</h2><p><span class="chip ${LV[d.k]}">${d.t}</span></p><p class="mut">${d.why.slice(0,2).join(' ')}</p><button class="btn sec sm" onclick="go('solvabilite')">Voir l’analyse détaillée</button></div>
+<div class="card"><h2>Répartition de vos revenus</h2>${donut(rv,fmt(c.rev))}${c.reste<0?'<p class="al bad">Vos dépenses dépassent vos revenus de '+fmt(-c.reste)+'.</p>':''}</div>
+<div class="card"><h2>Charges mensuelles par catégorie</h2>${donut(cat,fmt(c.cred+c.fix))}</div>
+<div class="row"><button class="btn sec sm" onclick="loadSample()">Charger l’exemple</button><button class="btn sec sm" onclick="resetAll()">Tout effacer</button></div>${disc}`};
+P.dashboard=()=>`<h1>Tableau de bord</h1><div class="card"><h2>Vos revenus mensuels</h2><div class="two">${field('d_sal','Salaire net (DH)',S.salary||'')}${field('d_oth','Autres revenus (DH)',S.other||'')}</div><p class="mut" style="margin:0">Les résultats ci-dessous se mettent à jour pendant la saisie.</p></div><div id="dout">${dashBody()}</div>`;
+A.dashboard=()=>{const up=()=>{const s=$('#d_sal').value===''?0:num('d_sal'),o=$('#d_oth').value===''?0:num('d_oth');if(!chk('d_sal',s,0,1e8,'Saisissez un montant positif ou nul.')|!chk('d_oth',o,0,1e8,'Saisissez un montant positif ou nul.'))return;S.salary=s;S.other=o;save();$('#dout').innerHTML=dashBody()};['d_sal','d_oth'].forEach(i=>$('#'+i).oninput=up)};
+P.simulation=()=>{const s=S.sim;return`<h1>Simulation de crédit</h1><p class="mut">Calcul à taux fixe avec amortissement standard.</p><div class="card">
+<label class="f"><span>Type de crédit</span><select id="s_t"><option value="conso"${s.type==='conso'?' selected':''}>Crédit à la consommation</option><option value="immo"${s.type==='immo'?' selected':''}>Crédit immobilier</option></select></label>
+${field('s_amt','Montant du crédit souhaité (DH)',s.amt)}<div class="two">${field('s_n','Durée (mois)',s.n)}${field('s_r','Taux annuel (%)',s.r)}</div>${field('s_fee','Frais de dossier (DH, facultatif)',s.fee)}</div><div id="out"></div>${disc}`};
+A.simulation=()=>{const go2=()=>{const t=$('#s_t').value,mx=t==='conso'?120:360;const a=num('s_amt'),n=num('s_n'),r=num('s_r'),f=$('#s_fee').value===''?0:num('s_fee');
+const ok=[chk('s_amt',a,1,1e9,'Saisissez un montant supérieur à 0.'),chk('s_n',n,1,mx,'Durée entière de 1 à '+mx+' mois pour ce type de crédit.')&&Number.isInteger(n)||chk('s_n',NaN,1,1,'Durée entière de 1 à '+mx+' mois pour ce type de crédit.'),chk('s_r',r,0,30,'Taux compris entre 0 et 30 %.'),chk('s_fee',f,0,1e8,'Les frais doivent être positifs ou nuls.')].every(Boolean);
+if(!ok){$('#out').innerHTML='<div class="al warn"><b>Corrigez les champs en rouge</b><span>Les résultats s’afficheront automatiquement.</span></div>';return}
+S.sim={type:t,amt:a,n,r,fee:f};save();const m=pmt(a,r,n),tot=m*n,i=tot-a,c=calc(),after=c.rev>0?(c.cred+m)/c.rev*100:null;
+$('#out').innerHTML=`<div class="grid">${kpi('Mensualité estimée',fmt(m))}${kpi('Coût total des intérêts',fmt(i))}${kpi('Coût total du financement',fmt(i+f))}${kpi('Montant total à rembourser',fmt(tot+f))}</div><div class="card"><h2>Capital, intérêts et frais</h2>${donut([{l:'Capital',v:a,c:COL[0]},{l:'Intérêts',v:i,c:COL[3]},{l:'Frais de dossier',v:f,c:COL[7]}],fmt(tot+f))}</div>
+<div class="card"><h2>Effet sur votre budget</h2>${after===null?'<p class="mut">Renseignez vos revenus (page Capacité d’emprunt) pour mesurer l’impact.</p>':`<p class="al ${after<=35?'ok':after<=40?'warn':'bad'}"><b>Taux d’endettement après ce crédit : ${pc(after)}</b><span>Reste à vivre après mensualité : ${fmt(c.reste-m)}.</span></p>`}</div>`};
+$('#s_t').onchange=e=>{const d=e.target.value==='immo'?[1000000,240,4.8,10000]:[50000,60,6.5,500];$('#s_amt').value=d[0];$('#s_n').value=d[1];$('#s_r').value=d[2];$('#s_fee').value=d[3];go2()};
+['s_amt','s_n','s_r','s_fee'].forEach(i=>$('#'+i).oninput=go2);go2()};
+P.capacite=()=>{const c=calc();return`<h1>Capacité d’emprunt</h1><p class="mut">Estimez le montant qu’il serait raisonnable d’emprunter.</p><div class="card"><h2>Vos revenus</h2><div class="two">${field('c_sal','Salaire net mensuel (DH)',S.salary)}${field('c_oth','Autres revenus réguliers (DH)',S.other)}</div>
+<h2>Votre futur crédit</h2><div class="two">${field('c_n','Durée envisagée (mois)',S.cap.n)}${field('c_r','Taux annuel estimé (%)',S.cap.r)}</div>
+<p class="mut">Mensualités existantes et charges fixes sont reprises de la page <a href="#charges">Charges fixes</a>.</p></div><div id="out"></div>${disc}`};
+A.capacite=()=>{const go2=()=>{const s=num('c_sal'),o=$('#c_oth').value===''?0:num('c_oth'),n=num('c_n'),r=num('c_r');
+const ok=[chk('c_sal',s,0,1e8,'Saisissez un salaire positif ou nul.'),chk('c_oth',o,0,1e8,'Montant positif ou nul.'),chk('c_n',n,12,360,'Durée de 12 à 360 mois.'),chk('c_r',r,0,30,'Taux compris entre 0 et 30 %.')].every(Boolean);
+if(!ok){$('#out').innerHTML='<div class="al warn"><b>Corrigez les champs en rouge</b></div>';return}
+S.salary=s;S.other=o;S.cap={n,r};save();const c=calc();
+if(c.rev<=0){$('#out').innerHTML='<div class="al bad"><b>Revenu nul</b><span>Un revenu positif est nécessaire pour estimer une capacité d’emprunt.</span></div>';return}
+const sc=scen(c,n,r);
+$('#out').innerHTML=`<div class="grid">${kpi('Revenu mensuel total',fmt(c.rev))}${kpi('Charges mensuelles totales',fmt(c.cred+c.fix))}${kpi('Capacité mensuelle disponible',fmt(c.reste),c.reste<0?'bad':'ok')}</div>
+${c.reste<=0?'<div class="al bad"><b>Aucune capacité disponible</b><span>Vos charges atteignent ou dépassent vos revenus. Réduisez vos dépenses avant d’envisager un crédit.</span></div>':''}
+<div class="grid">${sc.map(x=>`<div class="card scn ${x.cl}"><h3>${x.k}</h3><p class="mut">Endettement cible ≤ ${Math.round(x.cap*100)} %</p><p>Mensualité maximale<br><b>${fmt(x.m)}</b></p><p>Crédit estimé<br><b style="font-size:1.25rem">${fmt(x.am)}</b></p><p class="mut">Endettement : ${pc(x.dti)}<br>Reste à vivre : ${fmt(x.reste)}</p></div>`).join('')}</div>
+<div class="card"><h2>Hypothèses de calcul</h2><p class="mut">Mensualité maximale = plus petite valeur entre (revenu × endettement cible − crédits existants) et une part de votre capacité disponible (50 %, 70 % ou 90 %). Les crédits existants ne sont comptés qu’une seule fois. Estimation hors frais et assurance.</p></div>`};
+['c_sal','c_oth','c_n','c_r'].forEach(i=>$('#'+i).oninput=go2);go2()};
+P.solvabilite=()=>{const d=diag();if(calc().empty)return'<h1>Analyse de solvabilité</h1>'+empty;
+return`<h1>Analyse de solvabilité</h1><div class="card"><p><span class="chip ${LV[d.k]}">${d.t}</span></p><h2 style="margin-top:8px">Pourquoi ce résultat ?</h2><ul style="margin:0;padding-left:20px">${d.why.map(w=>'<li>'+w+'</li>').join('')}</ul></div>
+${d.I.map(i=>`<div class="card"><div class="row" style="justify-content:space-between"><h3>${i.t}</h3><span class="chip ${i.l}">${{ok:'Bon',warn:'À surveiller',bad:'Critique'}[i.l]}</span></div><p><b>${i.v}</b></p><p class="mut">${i.w}</p></div>`).join('')}
+<p class="note">Ce diagnostic pédagogique repose sur des seuils usuels. Il ne s’agit pas d’un score de crédit officiel et il ne prédit pas la décision d’une banque.</p>`};
+P.charges=()=>{const c=calc(),tot=c.cred+c.fix;return`<h1>Charges fixes</h1><div class="grid k3">${kpi('Total mensuel',fmt(tot))}${kpi('Hors crédits',fmt(c.fix))}${kpi('Mensualités de crédit',fmt(c.cred))}</div>
+<button class="btn" style="width:100%;margin-bottom:14px" onclick="chForm()">+ Ajouter une charge</button>
+<div class="card"><h2>Vos charges</h2>${S.ch.length?S.ch.map(x=>`<div class="item"><div><b>${esc(x.label||x.cat)}</b><small>${x.cat}</small></div><b>${fmt(x.amt)}</b><button class="btn sec sm" onclick="chForm(${x.id})" aria-label="Modifier">Modifier</button><button class="btn sec sm" onclick="chDel(${x.id})" aria-label="Supprimer">Supprimer</button></div>`).join(''):'<p class="empty">Aucune charge enregistrée. Ajoutez votre loyer, vos factures et vos crédits.</p>'}</div>
+<div class="card"><h2>Répartition des dépenses</h2>${donut(CATS.map((k,i)=>({l:k,v:S.ch.filter(x=>x.cat===k).reduce((s,x)=>s+x.amt,0),c:COL[i]})),fmt(tot))}</div><p class="note">Les crédits immobilier et à la consommation sont comptés comme mensualités de crédit, pas comme charges fixes, pour éviter tout double comptage.</p>`};
+function chForm(id){const x=S.ch.find(y=>y.id===id)||{cat:CATS[0],label:'',amt:''};
+openModal(`<h2>${id?'Modifier la charge':'Ajouter une charge'}</h2><label class="f"><span>Catégorie</span><select id="m_c">${CATS.map(k=>`<option${k===x.cat?' selected':''}>${k}</option>`).join('')}</select></label><label class="f"><span>Libellé (facultatif)</span><input id="m_l" type="text" maxlength="40" value="${esc(x.label)}"></label>${field('m_a','Montant mensuel (DH)',x.amt)}<div class="row"><button class="btn" onclick="chSave(${id||0})">Enregistrer</button><button class="btn sec" onclick="closeModal()">Annuler</button></div>`)}
+function chSave(id){const a=num('m_a');if(!chk('m_a',a,.01,1e8,'Saisissez un montant mensuel supérieur à 0.'))return;const d={cat:$('#m_c').value,label:$('#m_l').value.trim(),amt:a};
+if(id)Object.assign(S.ch.find(y=>y.id===id),d);else S.ch.push({id:Date.now(),...d});save();closeModal();render()}
+function chDel(id){const x=S.ch.find(y=>y.id===id);openModal(`<h2>Supprimer cette charge ?</h2><p class="mut">${esc(x.label||x.cat)} – ${fmt(x.amt)} par mois</p><div class="row"><button class="btn del" onclick="S.ch=S.ch.filter(y=>y.id!==${id});save();closeModal();render()">Supprimer</button><button class="btn sec" onclick="closeModal()">Annuler</button></div>`)}
+P.conseiller=()=>{const c=calc();if(c.empty)return'<h1>Conseiller financier</h1>'+empty;const R=[];const add=(l,h,t)=>R.push(`<div class="al ${l}"><b>${h}</b><span>${t}</span></div>`);
+if(c.rev<=0)add('bad','Revenus manquants','Renseignez votre salaire dans la page Capacité d’emprunt pour obtenir des conseils personnalisés.');
+else{
+if(c.reste<0)add('bad','Budget déficitaire','Vos dépenses dépassent vos revenus de '+fmt(-c.reste)+' par mois. La priorité est de réduire vos charges avant tout nouveau crédit.');
+if(c.dti>40)add('bad','Endettement élevé ('+pc(c.dti)+')','Vos mensualités représentent une part importante de vos revenus. Avant de contracter un nouveau crédit, il serait préférable d’évaluer vos engagements existants.');
+else if(c.dti>30)add('warn','Endettement à surveiller ('+pc(c.dti)+')','Vous approchez du seuil de 40 %. Un nouveau crédit réduirait fortement votre marge.');
+else add('ok',c.cred?'Endettement maîtrisé ('+pc(c.dti)+')':'Aucun crédit en cours','Votre endettement laisse de la place pour un projet de crédit raisonnable.');
+if(c.reste>=0&&c.reste/c.rev<.2){const g=S.ch.filter(x=>!CRED.includes(x.cat)).sort((a,b)=>b.amt-a.amt)[0];add('warn','Reste à vivre à améliorer','Votre reste à vivre pourrait être amélioré en réduisant certaines dépenses récurrentes.'+(g?' Votre plus gros poste hors crédits est « '+esc(g.label||g.cat)+' » ('+fmt(g.amt)+'). Une baisse de 10 % libérerait '+fmt(g.amt*.1)+' par mois.':''))}
+if(c.fr>60)add('warn','Charges fixes lourdes','Vos charges hors crédits représentent '+pc(c.fr)+' de vos revenus. Passez en revue assurances, abonnements et forfaits.');
+add('ok','Épargne de précaution','Un coussin de trois mois de dépenses représenterait '+fmt(3*(c.cred+c.fix))+'. Il sécurise le remboursement en cas d’imprévu.')}
+const s=S.sim,m1=pmt(s.amt,s.r,s.n),m2=pmt(s.amt,s.r,s.n+60);
+if(m1>0)add('ok','Durée et coût du crédit','Une durée de remboursement plus longue peut réduire la mensualité, mais augmenter le coût total du crédit. Pour votre simulation de '+fmt(s.amt)+' : '+fmt(m1)+' par mois sur '+s.n+' mois, contre '+fmt(m2)+' sur '+(s.n+60)+' mois, soit '+fmt(m2*(s.n+60)-m1*s.n)+' de coût supplémentaire.');
+return`<h1>Conseiller financier</h1><p class="mut">Recommandations générées par des règles de calcul sur vos données. Il ne s’agit pas d’une intelligence artificielle.</p>${R.join('')}${disc}`};
+/* ---- navigation ---- */
+let page='dashboard';
+function go(p){location.hash=p}
+function render(){const h=location.hash.slice(1);page=P[h]?h:'dashboard';$('#app').innerHTML='<div class="mbr">Mizan</div><div class="pg">'+P[page]()+'</div><footer class="cp">© 2026 Zakaria Beni-Azza · Mizan. Tous droits réservés.</footer>';if(A[page])A[page]();
+$('#nav').innerHTML='<div class="brand">Mizan<small>Votre équilibre financier</small></div>'+PAGES.map(p=>`<button class="${p[0]===page?'on':''}" onclick="go('${p[0]}')" ${p[0]===page?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p[3]}"/></svg><span class="sh">${p[2]}</span><span class="lg">${p[1]}</span></button>`).join('');window.scrollTo(0,0)}
+window.addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
